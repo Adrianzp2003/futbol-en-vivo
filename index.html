@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resultados de fútbol en vivo y mini-juego de penales.">
+  <title>Fútbol en Vivo — Resultados y Penales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>⚽ Fútbol en Vivo — Resultados y Penales</h1>
+    <div class="header-row">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="live-label">EN VIVO</span>
+      <span class="last-update">Última actualización: <time id="last-update">—</time></span>
+      <button id="refresh-btn" type="button">Actualizar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="results-section" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title">Resultados en Vivo</h2>
+        <label class="filter-label" for="league-filter">
+          Liga:
+          <select id="league-filter">
+            <option value="all">Todos</option>
+          </select>
+        </label>
+      </div>
+      <div id="warning-bar" class="warning-bar" hidden></div>
+      <div id="matches-container" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="penalties-section" aria-labelledby="penalties-title">
+      <div class="section-head">
+        <h2 id="penalties-title">Penales: ¡A definirlo!</h2>
+        <button id="reset-game-btn" type="button">Reiniciar</button>
+      </div>
+      <div class="scoreboard">
+        <span id="round-label">Ronda 1 de 5</span>
+        <span id="score-label">Tú 0 - 0 Rival</span>
+      </div>
+      <canvas id="penalty-canvas" width="900" height="520" aria-label="Campo de penales. Haz clic para patear."></canvas>
+      <div id="game-message" class="game-message" aria-live="polite">Haz clic sobre el arco para patear.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Datos: <a href="https://www.thesportsdb.com" target="_blank" rel="noopener noreferrer">TheSportsDB</a> (API gratuita, sin clave) · Hecho con ❤️</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
